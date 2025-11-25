@@ -46,6 +46,9 @@ android {
         targetSdk 34
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+
+        // CRITICAL: Enable Multidex for complex apps (like those using ML Kit)
+        multiDexEnabled true
     }
 
     buildTypes {
@@ -60,9 +63,11 @@ flutter {
 }
 
 dependencies {
+    // CRITICAL: Multidex dependency
+    implementation 'androidx.multidex:multidex:2.0.1'
+
     // ML Kit for text recognition (OCR)
     implementation 'com.google.mlkit:text-recognition:16.0.0'
     
     // Kotlin
     implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0'
-}
